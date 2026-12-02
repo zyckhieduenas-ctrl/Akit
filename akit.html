@@ -1,0 +1,3678 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AKÌT | The Art of Scent</title>
+
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+
+    :root {
+      --burgundy: #6c1a1a;
+      --cream: #f4eddb;
+      --light: #efe6d3;
+      --dark: #222;
+      --muted: #666;
+    }
+
+
+    body {
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+
+    button {
+      padding: 13px 23px;
+      background: var(--burgundy);
+      color: var(--cream);
+      border: 1px solid var(--burgundy);
+      cursor: pointer;
+      letter-spacing: 2px;
+      transition: 0.3s;
+    }
+
+
+    button:hover {
+      background: transparent;
+      color: var(--burgundy);
+    }
+
+
+    a {
+      color: inherit;
+    }
+
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 7%;
+      background: var(--burgundy);
+      color: var(--cream);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+
+    nav h2 {
+      letter-spacing: 6px;
+      font-size: 25px;
+    }
+
+
+    nav a {
+      color: var(--cream);
+      text-decoration: none;
+      margin-left: 17px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      transition: 0.3s;
+    }
+
+
+    nav a:hover,
+    nav a.active {
+      color: #d6b98c;
+      border-bottom: 1px solid #d6b98c;
+      padding-bottom: 5px;
+    }
+
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+
+    #account-status {
+      font-size: 11px;
+      color: #e4d5c0;
+      letter-spacing: 1px;
+    }
+
+
+    .cart-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--cream);
+      color: var(--burgundy);
+      border-radius: 50%;
+      width: 21px;
+      height: 21px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+
+    .page {
+      display: none;
+      animation: fadeIn 0.5s ease;
+      transition: opacity 0.5s ease;
+    }
+
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+
+    .section {
+      padding: 75px 8%;
+      text-align: center;
+    }
+
+
+    .section-label {
+      color: var(--burgundy);
+      font-size: 11px;
+      letter-spacing: 5px;
+      margin-bottom: 15px;
+    }
+
+
+    .section-title {
+      font-size: 36px;
+      letter-spacing: 4px;
+      margin-bottom: 18px;
+    }
+
+
+    .section-description {
+      max-width: 600px;
+      margin: auto;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+
+    #landing {
+      display: flex;
+      height: 100vh;
+      height: 100svh;
+      min-height: 500px;
+      width: 100%;
+      cursor: default;
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.58)),
+        url('akit.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: #F5F2E9;
+      text-align: center;
+      justify-content: center;
+      align-items: center;
+      padding: 25px;
+      animation: landingFade 0.6s ease-out both;
+    }
+
+
+    .landing-content {
+      animation: contentReveal 0.7s ease-out both;
+    }
+
+
+    .landing-label {
+      color: #d6b98c;
+      font-size: 11px;
+      letter-spacing: 6px;
+      margin-bottom: 25px;
+    }
+
+
+    #landing h1 {
+      font-size: clamp(48px, 9vw, 85px);
+      letter-spacing: 18px;
+      color: #F5F2E9;
+      margin-bottom: 15px;
+      animation: titleReveal 0.7s ease-out both;
+    }
+
+
+    .landing-line {
+      width: 65px;
+      height: 1px;
+      background: #d6b98c;
+      margin: 25px auto;
+    }
+
+
+    #landing .landing-tagline {
+      color: #F5F2E9;
+      font-size: 15px;
+      letter-spacing: 4px;
+      margin: 0 auto 12px;
+      animation: textReveal 0.8s ease-out both;
+    }
+
+
+    #landing .landing-subtitle {
+      color: #d6b98c;
+      font-size: 10px;
+      letter-spacing: 3px;
+      margin: 0 auto 30px;
+      animation: textReveal 0.8s ease-out both;
+    }
+
+
+    .landing-button {
+      display: inline-block;
+      padding: 14px 28px;
+      margin-top: 10px;
+      background: transparent;
+      border: 1px solid #d6b98c;
+      color: #F5F2E9;
+      font-size: 11px;
+      letter-spacing: 3px;
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+      animation: buttonReveal 0.9s ease-out both;
+    }
+
+
+    .landing-button:hover {
+      background: #d6b98c;
+      color: #222;
+      transform: translateY(-2px);
+    }
+
+
+    @keyframes landingFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+
+    @keyframes contentReveal {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+
+    @keyframes titleReveal {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+
+    @keyframes textReveal {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+
+    @keyframes buttonReveal {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+
+    @media screen and (max-width: 600px) {
+      #landing h1 {
+        font-size: 48px;
+        letter-spacing: 10px;
+      }
+
+
+      .landing-label {
+        font-size: 9px;
+        letter-spacing: 4px;
+      }
+
+
+      #landing .landing-tagline {
+        font-size: 12px;
+        letter-spacing: 2px;
+      }
+
+
+      #landing .landing-subtitle {
+        font-size: 9px;
+        letter-spacing: 2px;
+      }
+    }
+
+
+    #home,
+    #about,
+    #login,
+    #admin {
+      background: url('bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+    }
+
+
+    .featured,
+    .cart-section,
+    .faq-section,
+    .mission {
+      background-color: rgba(244, 237, 219, 0.85);
+    }
+
+
+    @media (max-width: 600px) {
+      #home,
+      #about,
+      #login,
+      #admin {
+        background-attachment: scroll;
+      }
+    }
+
+
+    .hero {
+      min-height: 560px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 95px 20px 70px;
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.55)),
+        url('hp.png');
+      background-size: cover;
+      background-position: center 12%;
+      background-repeat: no-repeat;
+      color: var(--cream);
+    }
+
+
+    .hero h1 {
+      font-size: 55px;
+      letter-spacing: 9px;
+      margin-bottom: 20px;
+    }
+
+
+    .hero p {
+      color: var(--cream);
+      max-width: 550px;
+      line-height: 1.8;
+    }
+
+
+    .hero button {
+      margin-top: 30px;
+      background: var(--cream);
+      color: var(--burgundy);
+      border-color: var(--cream);
+    }
+
+
+    .hero button:hover {
+      background: transparent;
+      color: var(--cream);
+    }
+
+
+    .featured {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--light);
+      align-items: center;
+      text-align: left;
+    }
+
+
+    .featured img {
+      width: 100%;
+      height: 430px;
+      object-fit: cover;
+    }
+
+
+    .featured-info {
+      padding: 50px;
+    }
+
+
+    .featured-info h2 {
+      font-size: 36px;
+      letter-spacing: 4px;
+      margin: 15px 0 6px;
+    }
+
+
+    .featured-info p {
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+
+    .featured-info h3 {
+      margin-top: 20px;
+      color: var(--burgundy);
+    }
+
+
+    .product-size {
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      color: #8b6b4a;
+      margin-bottom: 10px;
+    }
+
+
+    .product-stock {
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: var(--burgundy);
+      margin-bottom: 8px;
+    }
+
+
+    #collection {
+      padding: 80px 6%;
+      background: #f4eddb;
+      text-align: center;
+      color: #222;
+    }
+
+
+    #collection h2 {
+      font-size: 32px;
+      letter-spacing: 4px;
+      color: #6c1a1a;
+      margin-bottom: 12px;
+    }
+
+
+    #collection > p {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 45px;
+      letter-spacing: 1px;
+    }
+
+
+    .product-container {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 15px;
+      width: 100%;
+      margin: 40px auto 0;
+    }
+
+
+    .product-card {
+      background-color: #fffaf0;
+      border: 1px solid #ddd2bd;
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+      transition: 0.3s ease;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+
+    .product-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+
+    .product-card h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+      color: #6c1a1a;
+    }
+
+
+    .product-type {
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+      color: #8b6b4a;
+    }
+
+
+    .product-card .product-size {
+      margin-bottom: 10px;
+    }
+
+
+    .product-card p {
+      font-size: 12px;
+      line-height: 1.5;
+      color: #666;
+      margin-bottom: 12px;
+    }
+
+
+    .product-card h4 {
+      font-size: 17px;
+      margin: 12px 0;
+      color: #222;
+    }
+
+
+    .product-card button {
+      width: 100%;
+      padding: 10px 5px;
+      background-color: #6c1a1a;
+      color: #f4eddb;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: 0.3s ease;
+      margin-top: auto;
+    }
+
+
+    .product-card button:hover {
+      background-color: #4d1010;
+    }
+
+
+    /* Admin Inventory Styles */
+    #admin {
+      padding: 60px 6%;
+      min-height: 85vh;
+    }
+
+    .admin-container {
+      max-width: 1100px;
+      margin: auto;
+      background: rgba(255, 250, 240, 0.96);
+      border: 1px solid #c9bba5;
+      border-radius: 12px;
+      padding: 35px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      border-bottom: 1px solid #ddd2bd;
+      padding-bottom: 20px;
+      margin-bottom: 25px;
+    }
+
+    .admin-header h1 {
+      font-size: 30px;
+      letter-spacing: 4px;
+      color: var(--burgundy);
+    }
+
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: var(--light);
+      border: 1px solid #ddd2bd;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .stat-card h3 {
+      font-size: 26px;
+      color: var(--burgundy);
+      margin-bottom: 6px;
+    }
+
+    .stat-card p {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--muted);
+    }
+
+    .admin-panel h2 {
+      font-size: 20px;
+      letter-spacing: 2px;
+      color: var(--burgundy);
+      margin-bottom: 14px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid #ddd2bd;
+      border-radius: 8px;
+      background: #fffaf0;
+    }
+
+    table.admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    table.admin-table th,
+    table.admin-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #e6dcc8;
+    }
+
+    table.admin-table th {
+      background: var(--burgundy);
+      color: var(--cream);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+    }
+
+    .stock-input,
+    .price-input {
+      width: 82px;
+      padding: 6px 8px;
+      border: 1px solid #cbbba0;
+      border-radius: 4px;
+      background: #fff;
+      font-size: 13px;
+    }
+
+    .mini-btn {
+      padding: 6px 10px;
+      font-size: 10px;
+      letter-spacing: 1px;
+      border-radius: 4px;
+    }
+
+
+    .quiz-section {
+      background: var(--light);
+      border-top: 1px solid #ddd2bd;
+      border-bottom: 1px solid #ddd2bd;
+    }
+
+
+    .quiz-card {
+      max-width: 780px;
+      margin: 35px auto 0;
+      background: #fffaf0;
+      border: 1px solid #ddd2bd;
+      border-radius: 12px;
+      padding: 35px 30px;
+      text-align: left;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    }
+
+
+    .quiz-progress {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--burgundy);
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+
+    .quiz-question {
+      font-size: 22px;
+      color: var(--dark);
+      margin-bottom: 22px;
+      line-height: 1.4;
+    }
+
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+
+    .quiz-option-btn {
+      background: var(--cream);
+      color: var(--dark);
+      border: 1px solid #cbbba0;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: left;
+      letter-spacing: 0.5px;
+      line-height: 1.5;
+      font-size: 13px;
+      transition: 0.25s ease;
+    }
+
+
+    .quiz-option-btn:hover {
+      background: var(--burgundy);
+      color: var(--cream);
+      border-color: var(--burgundy);
+      transform: translateY(-2px);
+    }
+
+
+    .quiz-result-box {
+      display: none;
+      text-align: center;
+    }
+
+
+    .quiz-match-tag {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--burgundy);
+      background: var(--cream);
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+      font-weight: bold;
+    }
+
+
+    .quiz-result-grid {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 25px;
+      align-items: center;
+      text-align: left;
+      margin: 20px 0 25px;
+    }
+
+
+    .quiz-result-grid img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid #ddd2bd;
+    }
+
+
+    .quiz-result-info h3 {
+      font-size: 28px;
+      color: var(--burgundy);
+      letter-spacing: 3px;
+      margin-bottom: 6px;
+    }
+
+
+    .quiz-result-info .quiz-price {
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--dark);
+      margin: 12px 0 16px;
+    }
+
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+
+    @media (max-width: 700px) {
+      .quiz-options,
+      .quiz-result-grid,
+      .admin-stats {
+        grid-template-columns: 1fr;
+      }
+
+
+      .quiz-result-grid img {
+        max-height: 250px;
+      }
+
+
+      .quiz-result-info {
+        text-align: center;
+      }
+
+
+      .quiz-actions {
+        justify-content: center;
+      }
+    }
+
+
+    @media (max-width: 1000px) {
+      .product-container {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+
+      .product-card img {
+        height: 250px;
+      }
+    }
+
+
+    @media (max-width: 600px) {
+      .product-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+
+      .product-card {
+        padding: 10px;
+      }
+
+
+      .product-card img {
+        height: 180px;
+      }
+
+
+      .product-card h3 {
+        font-size: 15px;
+      }
+
+
+      .product-card p {
+        font-size: 11px;
+      }
+
+
+      .product-card h4 {
+        font-size: 15px;
+      }
+    }
+
+
+    .notes-section {
+      background: var(--burgundy);
+      color: var(--cream);
+    }
+
+
+    .notes-section .section-label {
+      color: #d6b98c;
+    }
+
+
+    .notes-section .section-description {
+      color: #e4d5c0;
+    }
+
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      max-width: 950px;
+      margin: 40px auto 0;
+    }
+
+
+    .note-card {
+      padding: 30px 15px;
+      border: 1px solid #a77a70;
+      transition: 0.3s;
+    }
+
+
+    .note-card:hover {
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-5px);
+    }
+
+
+    .note-card h2 {
+      font-size: 30px;
+      color: #d6b98c;
+      margin-bottom: 15px;
+    }
+
+
+    .note-card p {
+      color: #e4d5c0;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      max-width: 950px;
+      margin: 40px auto 0;
+    }
+
+
+    .why-card {
+      padding: 25px;
+      border-top: 2px solid var(--burgundy);
+    }
+
+
+    .why-card h3 {
+      color: var(--burgundy);
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+
+
+    .why-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+
+    .cart-section {
+      background: var(--light);
+      padding: 65px 8%;
+      text-align: center;
+    }
+
+
+    .cart-section h2 {
+      letter-spacing: 4px;
+      margin-bottom: 25px;
+    }
+
+
+    #cart-items {
+      max-width: 850px;
+      margin: 20px auto;
+    }
+
+
+    .empty-cart {
+      color: var(--muted);
+      padding: 25px;
+      text-align: center;
+    }
+
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      padding: 20px;
+      border-bottom: 1px solid #c9bba5;
+      text-align: left;
+    }
+
+
+    .cart-item p {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+
+    .cart-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+
+    .cart-controls button {
+      padding: 6px 12px;
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+
+    .remove-btn {
+      background: transparent;
+      color: var(--burgundy);
+      padding: 6px;
+      border: none;
+      font-size: 11px;
+    }
+
+
+    .cart-total {
+      max-width: 850px;
+      margin: 25px auto;
+      text-align: right;
+    }
+
+
+    .cart-total h3 {
+      color: var(--burgundy);
+      margin-bottom: 10px;
+    }
+
+
+    .cart-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+
+    .secondary-btn {
+      background: transparent;
+      color: var(--burgundy);
+    }
+
+
+    #about {
+      padding: 70px 8%;
+      min-height: 80vh;
+    }
+
+
+    .about-container {
+      max-width: 900px;
+      margin: auto;
+      text-align: center;
+    }
+
+
+    .about-container h1 {
+      font-size: 45px;
+      letter-spacing: 5px;
+      margin-bottom: 25px;
+    }
+
+
+    .about-container h1 span {
+      color: var(--burgundy);
+    }
+
+
+    .about-image {
+      width: 100%;
+      height: 350px;
+      margin: 25px auto;
+      overflow: hidden;
+    }
+
+
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.5s;
+    }
+
+
+    .about-image img:hover {
+      transform: scale(1.03);
+    }
+
+
+    .about-description {
+      color: var(--muted);
+      line-height: 1.9;
+      max-width: 700px;
+      margin: auto;
+    }
+
+
+    .about-highlights {
+      display: flex;
+      justify-content: center;
+      margin: 35px auto;
+      padding: 25px 0;
+      border-top: 1px solid #c9bba5;
+      border-bottom: 1px solid #c9bba5;
+      max-width: 700px;
+    }
+
+
+    .about-highlights div {
+      flex: 1;
+    }
+
+
+    .about-highlights h2 {
+      color: var(--burgundy);
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+
+    .about-highlights p {
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+
+    .mission {
+      background: var(--light);
+      padding: 35px;
+      margin-top: 40px;
+    }
+
+
+    .mission h2 {
+      color: var(--burgundy);
+      letter-spacing: 3px;
+      margin-bottom: 15px;
+    }
+
+
+    .mission p {
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+
+    .faq-section {
+      background: var(--light);
+    }
+
+
+    .faq-list {
+      max-width: 750px;
+      margin: 35px auto 0;
+      text-align: left;
+    }
+
+
+    details {
+      padding: 20px;
+      border-bottom: 1px solid #c9bba5;
+    }
+
+
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+      color: var(--burgundy);
+    }
+
+
+    details p {
+      color: var(--muted);
+      margin-top: 15px;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+
+    .contact-section {
+      background: var(--burgundy);
+      color: var(--cream);
+    }
+
+
+    .contact-section .section-label {
+      color: #d6b98c;
+    }
+
+
+    .contact-section .section-description {
+      color: #e4d5c0;
+    }
+
+
+    .contact-links {
+      margin-top: 25px;
+    }
+
+
+    .contact-links a {
+      color: var(--cream);
+      margin: 10px;
+      text-decoration: none;
+      font-size: 13px;
+      border-bottom: 1px solid #d6b98c;
+      padding-bottom: 5px;
+    }
+
+
+    #login {
+      padding: 65px 8%;
+      justify-content: center;
+      align-items: center;
+      min-height: 75vh;
+    }
+
+
+    .login-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 100%;
+      max-width: 850px;
+      min-height: 450px;
+      background: var(--light);
+      border: 1px solid #c9bba5;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    }
+
+
+    .login-brand {
+      background: var(--burgundy);
+      color: var(--cream);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px;
+    }
+
+
+    .login-brand .brand-label {
+      color: #d6b98c;
+      font-size: 11px;
+      letter-spacing: 5px;
+      margin-bottom: 25px;
+    }
+
+
+    .login-brand h2 {
+      font-size: 35px;
+      letter-spacing: 6px;
+      margin-bottom: 20px;
+    }
+
+
+    .login-brand p {
+      color: #e4d5c0;
+      font-size: 12px;
+      letter-spacing: 2px;
+      line-height: 1.8;
+    }
+
+
+    .login-brand .brand-number {
+      margin-top: 45px;
+      font-size: 11px;
+      color: #d6b98c;
+    }
+
+
+    .login-form-area {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+      text-align: center;
+    }
+
+
+    .login-form-area h1 {
+      color: var(--burgundy);
+      letter-spacing: 7px;
+      font-size: 38px;
+      margin-bottom: 8px;
+    }
+
+
+    .login-subtitle {
+      font-size: 11px;
+      letter-spacing: 4px;
+      margin-bottom: 25px;
+    }
+
+
+    .login-divider {
+      width: 50px;
+      height: 2px;
+      background: var(--burgundy);
+      margin-bottom: 20px;
+    }
+
+
+    .form-box {
+      width: 100%;
+      max-width: 380px;
+    }
+
+
+    .form-box input {
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      border: 1px solid #aaa;
+      background: var(--cream);
+      outline: none;
+    }
+
+
+    .form-box input:focus {
+      border-color: var(--burgundy);
+    }
+
+
+    .form-box button {
+      width: 100%;
+      margin-top: 12px;
+    }
+
+
+    .form-box button[type="submit"] {
+      background: var(--burgundy);
+      color: var(--cream);
+    }
+
+
+    .form-box p {
+      font-size: 12px;
+      margin-top: 18px;
+      color: var(--muted);
+    }
+
+
+    .password-field {
+      position: relative;
+      width: 100%;
+    }
+
+
+    .password-field input {
+      padding-right: 65px;
+    }
+
+
+    .toggle-password {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent !important;
+      border: none;
+      color: var(--burgundy) !important;
+      padding: 5px;
+      width: auto !important;
+      font-size: 10px;
+      letter-spacing: 1px;
+      margin: 0 !important;
+    }
+
+
+    .overlay {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+    }
+
+
+    .popup-box {
+      background: var(--cream);
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 30px;
+      border-radius: 10px;
+      position: relative;
+      animation: popup 0.3s ease;
+    }
+
+
+    @keyframes popup {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+
+    .popup-box h2 {
+      text-align: center;
+      color: var(--burgundy);
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+    }
+
+
+    .popup-box label {
+      display: block;
+      font-size: 12px;
+      font-weight: bold;
+      margin: 15px 0 7px;
+    }
+
+
+    .popup-box input,
+    .popup-box textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #aaa;
+      background: transparent;
+      outline: none;
+    }
+
+
+    .popup-box textarea {
+      min-height: 75px;
+      resize: vertical;
+    }
+
+
+    .close-popup {
+      position: absolute;
+      right: 12px;
+      top: 8px;
+      background: transparent;
+      border: none;
+      color: var(--dark);
+      font-size: 25px;
+      padding: 5px;
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+
+    .close-popup:hover {
+      background: transparent;
+      color: var(--burgundy);
+    }
+
+
+    .popup-subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 20px;
+    }
+
+
+    .register-box button[type="submit"] {
+      width: 100%;
+      margin-top: 20px;
+    }
+
+
+    .payment-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+
+    .payment-option {
+      border: 1px solid #aaa;
+      padding: 12px 10px;
+      cursor: pointer;
+      display: flex !important;
+      align-items: center;
+      gap: 7px;
+      margin: 0 !important;
+      background: var(--light);
+      border-radius: 6px;
+    }
+
+
+    .payment-option input {
+      width: auto;
+      margin: 0;
+    }
+
+
+    .payment-option:has(input:checked) {
+      border: 2px solid var(--burgundy);
+      background: #e4d5c0;
+    }
+
+
+    .payment-option span {
+      font-size: 12px;
+    }
+
+
+    .payment-instructions {
+      display: none;
+      background: #e4d5c0;
+      padding: 14px;
+      margin-top: 12px;
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--dark);
+      border-radius: 6px;
+    }
+
+
+    .qr-box {
+      display: none;
+      margin-top: 12px;
+      padding: 16px;
+      background: #fffaf0;
+      border: 1px solid #c9bba5;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+
+    .qr-box p.qr-title {
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      color: var(--burgundy);
+      margin-bottom: 10px;
+    }
+
+
+    .qr-box img {
+      display: block;
+      width: 190px;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto 10px;
+      border: 1px solid #ddd2bd;
+      border-radius: 6px;
+      background: #fff;
+    }
+
+
+    .qr-caption {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+
+    .order-summary {
+      background: var(--light);
+      padding: 18px;
+      margin-top: 20px;
+    }
+
+
+    .order-summary h3 {
+      color: var(--burgundy);
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 10px 0;
+      font-size: 13px;
+    }
+
+
+    .checkout-total {
+      border-top: 1px solid #aaa;
+      padding-top: 15px;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+
+    .place-order {
+      width: 100%;
+      margin-top: 20px;
+    }
+
+
+    .confirmation {
+      text-align: center;
+      padding: 25px 10px;
+    }
+
+
+    .confirmation-icon {
+      font-size: 45px;
+      color: var(--burgundy);
+      margin-bottom: 15px;
+    }
+
+
+    .confirmation p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 13px;
+    }
+
+
+    .order-number {
+      background: var(--light);
+      padding: 15px;
+      margin: 20px 0;
+      color: var(--burgundy);
+      font-weight: bold;
+    }
+
+
+    footer {
+      background: var(--dark);
+      color: var(--cream);
+      padding: 35px 8%;
+      text-align: center;
+    }
+
+
+    footer h2 {
+      letter-spacing: 6px;
+      margin-bottom: 12px;
+    }
+
+
+    footer p {
+      color: var(--cream);
+      font-size: 11px;
+      letter-spacing: 2px;
+      line-height: 2;
+    }
+
+
+    footer a {
+      color: #d6b98c;
+      text-decoration: none;
+    }
+
+
+    @media (max-width: 850px) {
+      nav {
+        padding: 18px 4%;
+      }
+
+
+      nav a {
+        margin-left: 8px;
+        font-size: 10px;
+      }
+
+
+      .notes-grid,
+      .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+
+      .featured-info {
+        padding: 30px;
+      }
+
+
+      .login-container {
+        max-width: 700px;
+      }
+    }
+
+
+    @media (max-width: 600px) {
+      body {
+        overflow-x: hidden;
+        width: 100%;
+      }
+
+
+      .section {
+        padding: 45px 18px;
+      }
+
+
+      .section-title {
+        font-size: 25px;
+        letter-spacing: 2px;
+        line-height: 1.4;
+      }
+
+
+      .section-description {
+        font-size: 13px;
+        line-height: 1.8;
+      }
+
+
+      button {
+        min-height: 44px;
+        padding: 13px 18px;
+        font-size: 11px;
+      }
+
+
+      nav {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        padding: 15px 12px;
+        gap: 12px;
+      }
+
+
+      nav h2 {
+        font-size: 25px;
+        letter-spacing: 5px;
+      }
+
+
+      .nav-right {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+
+
+      .nav-right > div {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 14px;
+        width: 100%;
+      }
+
+
+      nav a {
+        margin: 0;
+        font-size: 10px;
+        letter-spacing: 1px;
+      }
+
+
+      #account-status {
+        font-size: 10px;
+      }
+
+
+      #landing {
+        min-height: 100svh;
+        padding: 25px 18px;
+        background-position: center;
+      }
+
+
+      #landing h1 {
+        font-size: clamp(42px, 12vw, 58px);
+        letter-spacing: 8px;
+      }
+
+
+      .landing-label {
+        font-size: 9px;
+        letter-spacing: 3px;
+      }
+
+
+      #landing .landing-tagline {
+        font-size: 12px;
+        letter-spacing: 2px;
+        line-height: 1.7;
+      }
+
+
+      #landing .landing-subtitle {
+        font-size: 9px;
+        letter-spacing: 2px;
+      }
+
+
+      .landing-button {
+        padding: 14px 20px;
+        font-size: 10px;
+      }
+
+
+      .hero {
+        min-height: 450px;
+        padding: 75px 22px 60px;
+        background-position: center 12%;
+      }
+
+
+      .hero h1 {
+        font-size: clamp(28px, 8vw, 38px);
+        letter-spacing: 4px;
+        line-height: 1.3;
+      }
+
+
+      .hero p {
+        font-size: 13px;
+        line-height: 1.8;
+      }
+
+
+      .featured {
+        grid-template-columns: 1fr;
+      }
+
+
+      .featured img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+      }
+
+
+      .featured-info {
+        padding: 35px 22px;
+        text-align: center;
+      }
+
+
+      .featured-info h2 {
+        font-size: 27px;
+        letter-spacing: 3px;
+      }
+
+
+      .featured-info p {
+        font-size: 13px;
+        line-height: 1.8;
+      }
+
+
+      .notes-grid,
+      .why-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+
+      .note-card {
+        padding: 28px 20px;
+      }
+
+
+      .note-card h2 {
+        font-size: 27px;
+      }
+
+
+      .note-card p,
+      .why-card p {
+        font-size: 13px;
+      }
+
+
+      .cart-section {
+        padding: 45px 18px;
+      }
+
+
+      .cart-section h2 {
+        font-size: 22px;
+        letter-spacing: 2px;
+      }
+
+
+      .cart-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 15px;
+        padding: 22px 10px;
+      }
+
+
+      .cart-item p {
+        font-size: 12px;
+      }
+
+
+      .cart-controls {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+
+      .cart-controls button {
+        min-width: 38px;
+        min-height: 38px;
+      }
+
+
+      .cart-total {
+        text-align: center;
+        font-size: 13px;
+      }
+
+
+      .cart-total h3 {
+        font-size: 17px;
+      }
+
+
+      .cart-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+
+
+      .cart-actions button {
+        width: 100%;
+      }
+
+
+      #about {
+        padding: 45px 18px;
+      }
+
+
+      .about-container h1 {
+        font-size: 27px;
+        letter-spacing: 3px;
+      }
+
+
+      .about-image {
+        width: 100%;
+        height: 250px;
+      }
+
+
+      .about-description {
+        font-size: 13px;
+        line-height: 1.9;
+      }
+
+
+      .about-highlights {
+        gap: 10px;
+      }
+
+
+      .about-highlights h2 {
+        font-size: 21px;
+      }
+
+
+      .about-highlights p {
+        font-size: 8px;
+        letter-spacing: 0;
+      }
+
+
+      .mission {
+        padding: 25px 18px;
+      }
+
+
+      .mission h2 {
+        font-size: 20px;
+        letter-spacing: 2px;
+      }
+
+
+      .mission p {
+        font-size: 13px;
+      }
+
+
+      #login {
+        padding: 30px 15px;
+        min-height: auto;
+      }
+
+
+      .login-container {
+        grid-template-columns: 1fr;
+        width: 100%;
+        min-height: auto;
+      }
+
+
+      .login-brand {
+        padding: 30px 18px;
+      }
+
+
+      .login-brand h2 {
+        font-size: 27px;
+      }
+
+
+      .login-brand .brand-label {
+        font-size: 9px;
+      }
+
+
+      .login-brand .brand-number {
+        margin-top: 20px;
+        font-size: 9px;
+      }
+
+
+      .login-form-area {
+        padding: 35px 20px;
+      }
+
+
+      .login-form-area h1 {
+        font-size: 34px;
+      }
+
+
+      .login-subtitle {
+        font-size: 10px;
+      }
+
+
+      .form-box {
+        width: 100%;
+      }
+
+
+      .form-box input {
+        min-height: 48px;
+        font-size: 16px;
+      }
+
+
+      .form-box button {
+        width: 100%;
+      }
+
+
+      .overlay {
+        padding: 12px;
+        align-items: center;
+      }
+
+
+      .popup-box {
+        width: 100%;
+        max-width: 480px;
+        max-height: 85dvh;
+        overflow-y: auto;
+        padding: 35px 20px 25px;
+        border-radius: 10px;
+      }
+
+
+      .popup-box h2 {
+        font-size: 20px;
+        letter-spacing: 2px;
+      }
+
+
+      .popup-box label {
+        font-size: 11px;
+      }
+
+
+      .popup-box input,
+      .popup-box textarea {
+        min-height: 45px;
+        font-size: 16px;
+      }
+
+
+      .popup-box textarea {
+        min-height: 85px;
+      }
+
+
+      .close-popup {
+        font-size: 27px;
+        min-height: 38px;
+      }
+
+
+      .payment-options {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+
+
+      .payment-option {
+        padding: 12px 8px;
+        min-height: 45px;
+      }
+
+
+      .payment-option span {
+        font-size: 11px;
+      }
+
+
+      .order-summary {
+        padding: 15px 12px;
+      }
+
+
+      .summary-line {
+        font-size: 12px;
+        gap: 8px;
+      }
+
+
+      .place-order {
+        width: 100%;
+        min-height: 48px;
+      }
+
+
+      .faq-list {
+        width: 100%;
+      }
+
+
+      details {
+        padding: 17px 10px;
+      }
+
+
+      summary {
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+
+      details p {
+        font-size: 12px;
+      }
+
+
+      .contact-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+      }
+
+
+      .contact-links a {
+        font-size: 11px;
+        margin: 0;
+      }
+
+
+      footer {
+        padding: 30px 18px;
+      }
+
+
+      footer h2 {
+        font-size: 23px;
+        letter-spacing: 5px;
+      }
+
+
+      footer p {
+        font-size: 9px;
+        letter-spacing: 1px;
+        line-height: 2;
+      }
+    }
+
+
+    @media (max-width: 380px) {
+      nav a {
+        font-size: 9px;
+      }
+
+
+      .section-title {
+        font-size: 22px;
+      }
+
+
+      .hero h1 {
+        font-size: 27px;
+        letter-spacing: 3px;
+      }
+
+
+      .about-highlights p {
+        font-size: 7px;
+      }
+
+
+      .payment-option span {
+        font-size: 10px;
+      }
+    }
+  </style>
+</head>
+
+
+<body> 
+
+  <div class="page" id="landing">
+    <div class="landing-content">
+      <p class="landing-label">THE SIGNATURE OF ELEGANCE</p>
+      <h1>AKÌT</h1>
+      <div class="landing-line"></div>
+      <p class="landing-tagline">A SCENT THAT TELLS YOUR STORY.</p>
+      <p class="landing-subtitle">DISCOVER THE ART OF FRAGRANCE</p>
+      <button class="landing-button" onclick="showPage('home')">EXPLORE COLLECTION</button>
+    </div>
+  </div>
+
+
+  <nav id="navbar" style="display:none;">
+    <h2>AKÌT</h2>
+    <div class="nav-right">
+      <div>
+        <a href="#" onclick="showPage('home'); return false;" class="active" id="nav-home">HOME</a>
+        <a href="#" onclick="showPage('about'); return false;" id="nav-about">ABOUT</a>
+        <a href="#" onclick="goToSection('collection'); return false;">SHOP</a>
+        <a href="#" onclick="goToSection('scent-quiz'); return false;">AKÌT MATCH</a>
+        <a href="#" onclick="goToSection('faq'); return false;">FAQ</a>
+        <a href="#" onclick="goToSection('contact'); return false;">CONTACT</a>
+        <a href="#" onclick="openAdminPage(); return false;" id="nav-admin" style="display:none;">ADMIN</a>
+        <a href="#" onclick="showPage('login'); return false;" id="nav-login">LOGIN</a>
+      </div>
+
+
+      <span id="account-status">GUEST</span>
+
+
+      <a href="#" onclick="goToSection('shopping-cart'); return false;">
+        <span>SHOPPING BAG</span>
+        <span class="cart-badge" id="cart-count">0</span>
+      </a>
+
+
+      <a href="#" id="logout-link" style="display:none;" onclick="logoutUser(); return false;">LOG OUT</a>
+    </div>
+  </nav>
+
+
+  <div class="page" id="home">
+    <section class="hero">
+      <p style="color:#f4eddb;letter-spacing:5px;">DISCOVER YOUR IDENTITY</p>
+      <h1>THE ART OF SCENT.</h1>
+      <p>
+        Experience a fragrance that speaks without words.
+        Discover scents that express your identity.
+      </p>
+      <button onclick="goToSection('collection')">EXPLORE COLLECTION</button>
+    </section>
+
+
+    <section class="featured">
+      <img src="marilag.png" alt="Featured perfume">
+      <div class="featured-info">
+        <p class="section-label">FEATURED FRAGRANCE</p>
+        <h2>Marilag</h2>
+        <p class="product-size">55 ML BOTTLE</p>
+        <p>
+          A graceful floral fragrance with hints of vanilla and musk. Made for someone who shines effortlessly.
+        </p>
+        <h3 id="featured-price">₱499.00</h3>
+        <button onclick="addToCart('MARILAG')">ADD TO CART</button>
+      </div>
+    </section>
+
+
+    <section id="collection">
+      <h2>OUR COLLECTION</h2>
+      <p>Discover a scent that speaks your soul.</p>
+
+
+      <div class="product-container" id="collection-grid"></div>
+    </section>
+
+
+    <section class="section quiz-section" id="scent-quiz">
+      <p class="section-label">PERSONALITY MATCH</p>
+      <h1 class="section-title">FIND YOUR SIGNATURE SCENT</h1>
+      <p class="section-description">
+        Answer four quick questions about your personality and daily vibe to get a tailored AKÌT fragrance recommendation.
+      </p>
+
+
+      <div class="quiz-card">
+        <div id="quiz-active">
+          <div class="quiz-progress" id="quiz-progress">QUESTION 1 OF 4</div>
+          <h3 class="quiz-question" id="quiz-question"></h3>
+          <div class="quiz-options" id="quiz-options"></div>
+        </div>
+
+
+        <div class="quiz-result-box" id="quiz-result">
+          <span class="quiz-match-tag" id="quiz-match-label">TOP PERSONALITY MATCH</span>
+          <div class="quiz-result-grid">
+            <img id="result-img" src="marilag.png" alt="Recommended Perfume">
+            <div class="quiz-result-info">
+              <h3 id="result-name">MARILAG</h3>
+              <p class="product-type" id="result-type">FOR WOMEN</p>
+              <p class="product-size">55 ML BOTTLE</p>
+              <p id="result-reason"></p>
+              <p class="quiz-price" id="result-price">₱499.00</p>
+              <div class="quiz-actions">
+                <button type="button" id="result-add-btn">ADD TO CART</button>
+                <button type="button" class="secondary-btn" onclick="resetQuiz()">RETAKE QUIZ</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section notes-section">
+      <p class="section-label">THE LANGUAGE OF FRAGRANCE</p>
+      <h1 class="section-title">DISCOVER THE NOTES</h1>
+      <p class="section-description">
+        Every fragrance is a combination of notes that creates a unique experience.
+      </p>
+
+
+      <div class="notes-grid">
+        <div class="note-card">
+          <h2>01</h2>
+          <h3>FLORAL</h3>
+          <p>Soft, delicate and elegant scents inspired by the beauty of flowers.</p>
+        </div>
+
+
+        <div class="note-card">
+          <h2>02</h2>
+          <h3>WOODY</h3>
+          <p>Warm and sophisticated notes that create a deep and memorable impression.</p>
+        </div>
+
+
+        <div class="note-card">
+          <h2>03</h2>
+          <h3>FRESH</h3>
+          <p>Clean and refreshing scents for a bright and effortless everyday experience.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section">
+      <p class="section-label">THE AKÌT EXPERIENCE</p>
+      <h1 class="section-title">WHY CHOOSE AKÌT?</h1>
+
+
+      <div class="why-grid">
+        <div class="why-card">
+          <h3>UNIQUE SCENTS</h3>
+          <p>Fragrances designed to express individuality and personal style.</p>
+        </div>
+
+
+        <div class="why-card">
+          <h3>TIMELESS STYLE</h3>
+          <p>A minimalist approach to fragrance and everyday elegance.</p>
+        </div>
+
+
+        <div class="why-card">
+          <h3>YOUR IDENTITY</h3>
+          <p>Discover a scent that reflects who you are and the impression you leave.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="cart-section" id="shopping-cart">
+      <p class="section-label">YOUR SELECTION</p>
+      <h2>YOUR SHOPPING CART</h2>
+
+
+      <div id="cart-items">
+        <p class="empty-cart">Your cart is currently empty.</p>
+      </div>
+
+
+      <div class="cart-total">
+        <h3>SUBTOTAL: ₱<span id="cart-total">0.00</span></h3>
+        <p style="font-size:12px;color:#666;">Delivery fee will be calculated at checkout.</p>
+      </div>
+
+
+      <div class="cart-actions">
+        <button class="secondary-btn" onclick="goToSection('collection')">CONTINUE SHOPPING</button>
+        <button onclick="checkout()">PROCEED TO CHECKOUT</button>
+      </div>
+    </section>
+
+
+    <section class="section faq-section" id="faq">
+      <p class="section-label">NEED HELP?</p>
+      <h1 class="section-title">FREQUENTLY ASKED QUESTIONS</h1>
+
+
+      <div class="faq-list">
+        <details>
+          <summary>How can I place an order?</summary>
+          <p>Browse our collection, add your preferred fragrance to your cart, and proceed to checkout.</p>
+        </details>
+
+
+        <details>
+          <summary>What payment methods are accepted?</summary>
+          <p>AKÌT offers Cash on Delivery, GCash, Maya, GoTyme, and InstaPay (QR Code) as demonstration payment options.</p>
+        </details>
+
+
+        <details>
+          <summary>How much is the delivery fee?</summary>
+          <p>A demonstration delivery fee of ₱80 is applied to orders below ₱1,500. Orders of ₱1,500 or more qualify for free delivery.</p>
+        </details>
+
+
+        <details>
+          <summary>Can I remove items from my cart?</summary>
+          <p>Yes. You can increase quantities, decrease quantities, or remove products before checkout.</p>
+        </details>
+
+
+        <details>
+          <summary>How can I contact AKÌT?</summary>
+          <p>You can reach us through our contact information provided below.</p>
+        </details>
+      </div>
+    </section>
+
+
+    <section class="section contact-section" id="contact">
+      <p class="section-label">WE'D LOVE TO HEAR FROM YOU</p>
+      <h1 class="section-title">GET IN TOUCH</h1>
+      <p class="section-description">Have questions or concerns? Connect with us through our contact channels.</p>
+
+
+      <div class="contact-links">
+        <a href="mailto:akitperfumes@gmail.com">EMAIL US</a>
+        <a href="https://www.instagram.com/" target="_blank">INSTAGRAM</a>
+        <a href="https://www.facebook.com/" target="_blank">FACEBOOK</a>
+      </div>
+    </section>
+  </div>
+
+
+  <div class="page" id="admin">
+    <div class="admin-container">
+      <div class="admin-header">
+        <div>
+          <p class="section-label" style="margin-bottom:6px;">AKÌT MANAGEMENT</p>
+          <h1>ADMIN INVENTORY</h1>
+        </div>
+        <button type="button" onclick="showPage('home')">BACK TO STORE</button>
+      </div>
+
+      <div class="admin-stats">
+        <div class="stat-card">
+          <h3 id="stat-total-stock">0</h3>
+          <p>TOTAL UNITS IN INVENTORY</p>
+        </div>
+        <div class="stat-card">
+          <h3 id="stat-low-stock">0</h3>
+          <p>LOW / OUT OF STOCK ITEMS</p>
+        </div>
+      </div>
+
+      <div class="admin-panel">
+        <h2>INVENTORY (55 ML)</h2>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>SCENT</th>
+                <th>CATEGORY</th>
+                <th>PRICE (₱)</th>
+                <th>STOCK</th>
+                <th>STATUS</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="admin-inventory-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="page" id="about">
+    <div class="about-container">
+      <p class="section-label">GET TO KNOW US</p>
+      <h1>THE ART OF <span>SCENT.</span></h1>
+
+
+      <div class="about-image">
+        <img src="akit.jpg" alt="Akit Perfume">
+
+
+      </div>
+
+
+      <p class="about-description">
+        More than a fragrance. An identity. A memory. A statement.
+        <br><br>
+        At AKÌT, we believe that fragrance is more than just a scent. It is an expression of identity,
+        a reflection of personality, and a memory that stays even after you leave.
+      </p>
+
+
+      <div class="about-highlights">
+        <div>
+          <h2>01</h2>
+          <p>UNIQUE SCENTS</p>
+        </div>
+        <div>
+          <h2>02</h2>
+          <p>TIMELESS STYLE</p>
+        </div>
+        <div>
+          <h2>03</h2>
+          <p>YOUR IDENTITY</p>
+        </div>
+      </div>
+
+
+      <div class="mission">
+        <p class="section-label">OUR PHILOSOPHY</p>
+        <h2>OUR MISSION</h2>
+        <p>To provide fragrances that allow individuals to express their identity, confidence, and personal style through memorable scents.</p>
+        <br>
+        <h2>OUR VISION</h2>
+        <p>To become a recognizable fragrance brand that celebrates individuality and makes every scent meaningful.</p>
+      </div>
+
+
+      <button onclick="showPage('home')">EXPLORE AKÌT</button>
+    </div>
+  </div>
+
+
+  <div class="page" id="login">
+    <div class="login-container">
+      <div class="login-brand">
+        <p class="brand-label">AKÌT — EST. 2026</p>
+        <h2>THE ART<br>OF SCENT.</h2>
+        <p>A MEMORY. AN IDENTITY.<br>A STATEMENT.</p>
+        <p class="brand-number">01 / DISCOVER YOUR SIGNATURE</p>
+      </div>
+
+
+      <div class="login-form-area">
+        <h1>AKÌT</h1>
+        <p class="login-subtitle">WELCOME BACK</p>
+        <div class="login-divider"></div>
+
+
+        <div class="form-box">
+          <form id="login-form" onsubmit="loginUser(event)">
+            <input type="text" id="login-username" placeholder="Username" required>
+
+
+            <div class="password-field">
+              <input type="password" id="login-password" class="password-input" placeholder="Password" required>
+              <button type="button" class="toggle-password" onclick="togglePassword(this)">SHOW</button>
+            </div>
+
+
+            <button type="submit">LOG IN</button>
+          </form>
+
+
+          <p>Don't have an account?</p>
+          <button type="button" onclick="openRegister()">CREATE AN ACCOUNT</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="overlay" id="register-popup">
+    <div class="popup-box register-box">
+      <button class="close-popup" onclick="closePopup('register-popup')">×</button>
+      <h2>AKÌT</h2>
+      <p class="popup-subtitle">CREATE YOUR ACCOUNT</p>
+
+
+      <form id="register-form" onsubmit="registerUser(event)">
+        <label>USERNAME</label>
+        <input type="text" id="register-username" placeholder="Choose a username" required>
+
+
+        <label>EMAIL ADDRESS</label>
+        <input type="email" id="register-email" placeholder="Enter your email" required>
+
+
+        <label>PASSWORD</label>
+        <div class="password-field">
+          <input type="password" id="register-password" class="password-input" placeholder="Create a password" minlength="4" required>
+          <button type="button" class="toggle-password" onclick="togglePassword(this)">SHOW</button>
+        </div>
+
+
+        <label>CONFIRM PASSWORD</label>
+        <div class="password-field">
+          <input type="password" id="confirm-password" class="password-input" placeholder="Confirm your password" minlength="4" required>
+          <button type="button" class="toggle-password" onclick="togglePassword(this)">SHOW</button>
+        </div>
+
+
+        <button type="submit">CREATE ACCOUNT</button>
+      </form>
+
+
+      <p style="text-align:center;font-size:12px;margin-top:18px;">
+        Already have an account?
+        <a href="#" onclick="closePopup('register-popup');showPage('login');return false;">Log in</a>
+      </p>
+    </div>
+  </div>
+
+
+  <div class="overlay" id="checkout-popup">
+    <div class="popup-box">
+      <button class="close-popup" onclick="closePopup('checkout-popup')">×</button>
+      <h2>AKÌT CHECKOUT</h2>
+      <p class="popup-subtitle">COMPLETE YOUR ORDER</p>
+
+
+      <form id="checkout-form" onsubmit="placeOrder(event)">
+        <label>FULL NAME</label>
+        <input type="text" id="customer-name" placeholder="Enter your full name" required>
+
+
+        <label>CONTACT NUMBER</label>
+        <input type="tel" id="customer-phone" placeholder="09XXXXXXXXX" pattern="09[0-9]{9}" required>
+
+
+        <label>DELIVERY ADDRESS</label>
+        <textarea id="customer-address" placeholder="House number, street, barangay, city" required></textarea>
+
+
+        <label>PAYMENT METHOD</label>
+        <div class="payment-options">
+          <label class="payment-option">
+            <input type="radio" name="payment" value="Cash on Delivery" required>
+            <span>COD</span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="GCash">
+            <span>GCash</span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="Maya">
+            <span>Maya</span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="GoTyme">
+            <span>GoTyme</span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="InstaPay">
+            <span>InstaPay (QR)</span>
+          </label>
+        </div>
+
+
+        <div class="payment-instructions" id="payment-instructions"></div>
+
+        <div class="qr-box" id="instapay-qr-box">
+          <p class="qr-title">INSTAPAY QR CODE</p>
+          <img id="instapay-qr-img" src="qr.jpg" alt="InstaPay QR Code">
+          <p class="qr-caption" id="instapay-qr-caption">
+            Scan this InstaPay QR code with your banking or e-wallet app to pay via QR only.
+          </p>
+        </div>
+
+
+        <div class="order-summary">
+          <h3>ORDER SUMMARY</h3>
+          <div id="checkout-items"></div>
+          <div class="summary-line">
+            <span>SUBTOTAL</span>
+            <span>₱<span id="checkout-subtotal">0.00</span></span>
+          </div>
+          <div class="summary-line">
+            <span>DELIVERY FEE</span>
+            <span>₱<span id="delivery-fee">80.00</span></span>
+          </div>
+          <div class="summary-line checkout-total">
+            <span>TOTAL PAYMENT</span>
+            <span>₱<span id="checkout-total">0.00</span></span>
+          </div>
+        </div>
+
+
+        <button type="submit" class="place-order">PLACE ORDER</button>
+      </form>
+    </div>
+  </div>
+
+
+  <div class="overlay" id="confirmation-popup">
+    <div class="popup-box confirmation">
+      <div class="confirmation-icon">✓</div>
+      <h2>ORDER RECEIVED!</h2>
+      <p>Thank you for choosing AKÌT. Your order has been recorded successfully.</p>
+      <div class="order-number">ORDER ID: <span id="order-number"></span></div>
+      <p id="confirmation-details"></p>
+      <button onclick="closePopup('confirmation-popup');showPage('home')">CONTINUE SHOPPING</button>
+    </div>
+  </div>
+
+
+  <footer id="footer" style="display:none;">
+    <h2>AKÌT</h2>
+    <p>THE ART OF SCENT.</p>
+    <p>DISCOVER YOUR IDENTITY. LEAVE YOUR IMPRESSION.</p>
+    <p style="margin-top:15px;">
+      <a href="#" onclick="showPage('about');return false;">ABOUT US</a>
+      |
+      <a href="#" onclick="goToSection('contact');return false;">CONTACT</a>
+    </p>
+    <p style="margin-top:15px;">AKIT PERFUMES | © 2026</p>
+    <p style="font-size:10px;margin-top:8px;">A STUDENT E-COMMERCE WEBSITE DEMONSTRATION</p>
+  </footer>
+
+
+
+
+  <script>
+    const defaultCatalog = [
+      {
+        key: "MARILAG",
+        name: "MARILAG",
+        type: "FOR WOMEN",
+        price: 499,
+        stock: 20,
+        img: "marilag.png",
+        description: "A graceful floral fragrance with hints of vanilla and musk. Made for someone who shines effortlessly.",
+        reason: "Graceful, gentle, and radiant—suited to a soft floral blend with hints of vanilla and musk that feels effortless every day."
+      },
+      {
+        key: "SINAG",
+        name: "SINAG",
+        type: "FOR MEN",
+        price: 599,
+        stock: 20,
+        img: "sinag.png",
+        description: "A refreshing blend of citrus, bergamot, and cedarwood. Fresh, confident, and unforgettable.",
+        reason: "Upbeat, crisp, and self-assured—matched with a refreshing citrus, bergamot, and cedarwood profile."
+      },
+      {
+        key: "HIMIG",
+        name: "HIMIG",
+        type: "UNISEX",
+        price: 699,
+        stock: 20,
+        img: "himig.png",
+        description: "A soft combination of white florals, musk, and sandalwood. A quiet scent that stays with you.",
+        reason: "Calm, observant, and understated—paired with white florals, musk, and sandalwood for a quiet, lingering presence."
+      },
+      {
+        key: "SIKLAB",
+        name: "SIKLAB",
+        type: "FOR MEN",
+        price: 799,
+        stock: 20,
+        img: "siklab.png",
+        description: "A bold fragrance of warm spices, leather, and amber. Designed for those who leave an impression.",
+        reason: "Bold, magnetic, and intense—aligned with warm spices, leather, and amber built to command attention."
+      },
+      {
+        key: "LUNINGNING",
+        name: "LUNINGNING",
+        type: "FOR WOMEN",
+        price: 899,
+        stock: 20,
+        img: "luningning.png",
+        description: "A charming mix of fruity florals, jasmine, and sweet musk. Delicate, radiant, and feminine.",
+        reason: "Expressive, cheerful, and charming—fitting fruity florals, jasmine, and sweet musk with a bright sparkle."
+      },
+      {
+        key: "GILIW",
+        name: "GILIW",
+        type: "UNISEX",
+        price: 999,
+        stock: 20,
+        img: "giliw.png",
+        description: "A comforting blend of vanilla, amber, and creamy woods. Warm, intimate, and made to be remembered.",
+        reason: "Warm, loyal, and comforting—matched with vanilla, amber, and creamy woods for an intimate, memorable trail."
+      }
+    ];
+
+
+    function loadInventory() {
+      const saved = JSON.parse(localStorage.getItem("akitInventory") || "null");
+      if (!Array.isArray(saved) || saved.length === 0) {
+        localStorage.setItem("akitInventory", JSON.stringify(defaultCatalog));
+        return JSON.parse(JSON.stringify(defaultCatalog));
+      }
+      return saved;
+    }
+
+
+    let inventory = loadInventory();
+
+
+    function saveInventory() {
+      localStorage.setItem("akitInventory", JSON.stringify(inventory));
+    }
+
+
+    function getPerfumeByKey(key) {
+      return inventory.find(item => item.key === key) || defaultCatalog[0];
+    }
+
+
+    let cart = JSON.parse(localStorage.getItem("akitCart") || "[]");
+    let loggedIn = false;
+    let currentUsername = "";
+    let currentRole = "guest";
+    let pendingAction = null;
+
+
+    const deliveryCharge = 80;
+
+
+    let accounts = JSON.parse(localStorage.getItem("akitAccounts") || "[]");
+
+
+    const defaultUsers = [
+      {
+        username: "admin",
+        email: "admin@akit.com",
+        password: "admin123",
+        role: "admin"
+      },
+      {
+        username: "ate",
+        email: "ate@akit.com",
+        password: "groupate",
+        role: "customer"
+      }
+    ];
+
+    defaultUsers.forEach(seedUser => {
+      const existing = accounts.find(u => u.username.toLowerCase() === seedUser.username.toLowerCase());
+      if (!existing) {
+        accounts.push(seedUser);
+      } else if (!existing.role) {
+        existing.role = seedUser.role;
+      }
+    });
+    localStorage.setItem("akitAccounts", JSON.stringify(accounts));
+
+
+    function getAccounts() {
+      return JSON.parse(localStorage.getItem("akitAccounts") || "[]");
+    }
+
+
+    function saveAccounts(accounts) {
+      localStorage.setItem("akitAccounts", JSON.stringify(accounts));
+    }
+
+
+    function isAdminUser() {
+      return loggedIn && currentRole === "admin";
+    }
+
+
+    function togglePassword(button) {
+      const input = button.parentElement.querySelector(".password-input");
+      if (input.type === "password") {
+        input.type = "text";
+        button.textContent = "HIDE";
+      } else {
+        input.type = "password";
+        button.textContent = "SHOW";
+      }
+    }
+
+
+    function renderStorefront() {
+      const grid = document.getElementById("collection-grid");
+      const marilag = getPerfumeByKey("MARILAG");
+      const featuredPriceEl = document.getElementById("featured-price");
+      if (featuredPriceEl) {
+        featuredPriceEl.textContent = "₱" + Number(marilag.price).toFixed(2);
+      }
+
+      grid.innerHTML = "";
+      inventory.forEach(item => {
+        const isOut = Number(item.stock) <= 0;
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.innerHTML = `
+          <img src="${item.img}" alt="${item.name} Perfume">
+          <h3>${item.name}</h3>
+          <p class="product-type">${item.type}</p>
+          <p class="product-size">55 ML</p>
+          <p class="product-stock">${isOut ? "OUT OF STOCK" : item.stock + " IN STOCK"}</p>
+          <p>${item.description}</p>
+          <h4>₱${Number(item.price)}</h4>
+          <button ${isOut ? "disabled style='opacity:0.55;cursor:not-allowed;'" : ""} onclick="addToCart('${item.key}')">
+            ${isOut ? "OUT OF STOCK" : "ADD TO CART"}
+          </button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+
+    function renderAdminInventory() {
+      if (!isAdminUser()) return;
+      inventory = loadInventory();
+
+      const totalStock = inventory.reduce((sum, item) => sum + Number(item.stock || 0), 0);
+      const lowOrOutCount = inventory.filter(item => Number(item.stock || 0) <= 5).length;
+
+      document.getElementById("stat-total-stock").textContent = totalStock;
+      document.getElementById("stat-low-stock").textContent = lowOrOutCount;
+
+      const invBody = document.getElementById("admin-inventory-body");
+      invBody.innerHTML = "";
+
+      inventory.forEach(item => {
+        const stockNum = Number(item.stock || 0);
+        const statusLabel = stockNum === 0
+          ? "<strong style='color:#a11a1a;'>OUT OF STOCK</strong>"
+          : stockNum <= 5
+            ? "<strong style='color:#9c5700;'>LOW STOCK</strong>"
+            : "<span style='color:#1f6f3b;font-weight:bold;'>IN STOCK</span>";
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${item.name}</strong></td>
+          <td>${item.type}</td>
+          <td><input type="number" min="1" class="price-input" id="admin-price-${item.key}" value="${Number(item.price)}"></td>
+          <td><input type="number" min="0" class="stock-input" id="admin-stock-${item.key}" value="${stockNum}"></td>
+          <td>${statusLabel}</td>
+          <td style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="mini-btn" onclick="adjustStock('${item.key}', -1)">-</button>
+            <button type="button" class="mini-btn" onclick="adjustStock('${item.key}', 1)">+</button>
+            <button type="button" class="mini-btn" onclick="saveInventoryRow('${item.key}')">SAVE</button>
+          </td>
+        `;
+        invBody.appendChild(tr);
+      });
+    }
+
+
+    function adjustStock(key, delta) {
+      if (!isAdminUser()) {
+        alert("Admin access required.");
+        showPage("home");
+        return;
+      }
+      const target = inventory.find(item => item.key === key);
+      if (!target) return;
+      target.stock = Math.max(0, Number(target.stock || 0) + delta);
+      saveInventory();
+      renderStorefront();
+      renderAdminInventory();
+    }
+
+
+    function saveInventoryRow(key) {
+      if (!isAdminUser()) {
+        alert("Admin access required.");
+        showPage("home");
+        return;
+      }
+      const target = inventory.find(item => item.key === key);
+      if (!target) return;
+      const newStock = parseInt(document.getElementById("admin-stock-" + key).value, 10);
+      const newPrice = parseFloat(document.getElementById("admin-price-" + key).value);
+
+      if (Number.isNaN(newStock) || newStock < 0) {
+        alert("Please enter a valid stock quantity (0 or higher).");
+        return;
+      }
+      if (Number.isNaN(newPrice) || newPrice <= 0) {
+        alert("Please enter a valid price greater than 0.");
+        return;
+      }
+
+      target.stock = newStock;
+      target.price = newPrice;
+      saveInventory();
+      renderStorefront();
+      renderAdminInventory();
+      alert(target.name + " inventory updated!");
+    }
+
+
+    function openAdminPage() {
+      if (!loggedIn) {
+        pendingAction = { type: "admin" };
+        alert("Please log in with an admin account to access Admin Inventory.");
+        showPage("login");
+        return;
+      }
+      if (!isAdminUser()) {
+        alert("Access denied. Only admin accounts can open the Admin Inventory side.");
+        showPage("home");
+        return;
+      }
+      renderAdminInventory();
+      showPage("admin");
+    }
+
+
+    function showPage(pageName) {
+      if (pageName === "admin" && !isAdminUser()) {
+        openAdminPage();
+        return;
+      }
+
+      document.querySelectorAll(".page").forEach(page => {
+        page.style.display = "none";
+      });
+
+
+      document.getElementById("landing").style.display = "none";
+
+
+      const page = document.getElementById(pageName);
+      page.style.display = pageName === "login" ? "flex" : "block";
+
+
+      document.getElementById("navbar").style.display = "flex";
+      document.getElementById("footer").style.display = "block";
+
+
+      document.querySelectorAll("nav a").forEach(link => {
+        link.classList.remove("active");
+      });
+
+
+      if (document.getElementById("nav-" + pageName)) {
+        document.getElementById("nav-" + pageName).classList.add("active");
+      }
+
+      if (pageName === "admin") {
+        renderAdminInventory();
+      }
+
+
+      window.scrollTo(0, 0);
+    }
+
+
+    function goToSection(sectionID) {
+      showPage("home");
+      setTimeout(() => {
+        const section = document.getElementById(sectionID);
+        if (section) {
+          section.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 100);
+    }
+
+
+    function updateAccountDisplay() {
+      const statusText = !loggedIn
+        ? "GUEST"
+        : isAdminUser()
+          ? "ADMIN: " + currentUsername.toUpperCase()
+          : "WELCOME, " + currentUsername.toUpperCase();
+
+      document.getElementById("account-status").textContent = statusText;
+      document.getElementById("nav-admin").style.display = isAdminUser() ? "inline" : "none";
+      document.getElementById("logout-link").style.display = loggedIn ? "inline" : "none";
+      document.getElementById("nav-login").style.display = loggedIn ? "none" : "inline";
+    }
+
+
+    function logoutUser() {
+      if (!confirm("Are you sure you want to log out?")) return;
+      loggedIn = false;
+      currentUsername = "";
+      currentRole = "guest";
+      pendingAction = null;
+      updateAccountDisplay();
+      alert("You have successfully logged out.");
+      showPage("home");
+    }
+
+
+    function loginUser(event) {
+      event.preventDefault();
+      const username = document.getElementById("login-username").value.trim();
+      const password = document.getElementById("login-password").value;
+      const accounts = getAccounts();
+
+
+      const account = accounts.find(user =>
+        user.username.toLowerCase() === username.toLowerCase() &&
+        user.password === password
+      );
+
+
+      if (!account) {
+        alert("Incorrect username or password. Please try again.");
+        return;
+      }
+
+
+      loggedIn = true;
+      currentUsername = account.username;
+      currentRole = account.role || "customer";
+      document.getElementById("login-form").reset();
+      updateAccountDisplay();
+      alert("Welcome back, " + currentUsername + "!");
+      showPage("home");
+      continuePendingAction();
+    }
+
+
+    function openRegister() {
+      document.getElementById("register-popup").style.display = "flex";
+    }
+
+
+    function registerUser(event) {
+      event.preventDefault();
+      const username = document.getElementById("register-username").value.trim();
+      const email = document.getElementById("register-email").value.trim();
+      const password = document.getElementById("register-password").value;
+      const confirmPassword = document.getElementById("confirm-password").value;
+      const accounts = getAccounts();
+
+
+      if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+      }
+
+
+      if (accounts.some(user => user.username.toLowerCase() === username.toLowerCase())) {
+        alert("Username already exists. Choose another one.");
+        return;
+      }
+
+
+      if (accounts.some(user => user.email.toLowerCase() === email.toLowerCase())) {
+        alert("This email is already registered.");
+        return;
+      }
+
+
+      accounts.push({ username, email, password, role: "customer" });
+      saveAccounts(accounts);
+
+
+      loggedIn = true;
+      currentUsername = username;
+      currentRole = "customer";
+      document.getElementById("register-form").reset();
+      closePopup("register-popup");
+      updateAccountDisplay();
+      alert("Account created successfully! Welcome to AKÌT, " + username + ".");
+      showPage("home");
+      continuePendingAction();
+    }
+
+
+    function closePopup(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+
+    document.querySelectorAll(".overlay").forEach(overlay => {
+      overlay.addEventListener("click", function (event) {
+        if (event.target === this) {
+          this.style.display = "none";
+        }
+      });
+    });
+
+
+    function requireLogin(action) {
+      if (loggedIn) return true;
+      pendingAction = action;
+      alert("Please log in or create an account first.");
+      showPage("login");
+      return false;
+    }
+
+
+    function continuePendingAction() {
+      const action = pendingAction;
+      pendingAction = null;
+      if (!action) return;
+
+
+      if (action.type === "add") {
+        addToCart(action.name, action.qty);
+      }
+
+
+      if (action.type === "checkout") {
+        checkout();
+      }
+
+      if (action.type === "admin") {
+        if (isAdminUser()) {
+          renderAdminInventory();
+          showPage("admin");
+        } else {
+          alert("Access denied. Only admin accounts can open the Admin Inventory side.");
+          showPage("home");
+        }
+      }
+    }
+
+
+    function saveCart() {
+      localStorage.setItem("akitCart", JSON.stringify(cart));
+    }
+
+
+    function addToCart(name, quantityOrId) {
+      const product = getPerfumeByKey(name);
+      const price = Number(product.price);
+      let quantity = 1;
+
+
+      if (typeof quantityOrId === "number") {
+        quantity = quantityOrId;
+      } else if (typeof quantityOrId === "string" && quantityOrId.length > 0) {
+        const inputEl = document.getElementById(quantityOrId);
+        quantity = inputEl ? parseInt(inputEl.value, 10) : 1;
+      }
+
+
+      if (!Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
+        alert("Please select a quantity between 1 and 20.");
+        return;
+      }
+
+
+      if (!requireLogin({ type: "add", name: product.key, qty: quantity })) return;
+
+
+      const existing = cart.find(item => item.name === product.key);
+      const currentQtyInCart = existing ? existing.quantity : 0;
+      if (currentQtyInCart + quantity > Number(product.stock || 0)) {
+        alert("Only " + Number(product.stock || 0) + " unit(s) of " + product.name + " available in stock.");
+        return;
+      }
+
+
+      if (existing) {
+        existing.quantity += quantity;
+        existing.price = price;
+      } else {
+        cart.push({ name: product.key, price, quantity });
+      }
+
+
+      saveCart();
+      updateCart();
+      alert(product.name + " added to your shopping cart!");
+    }
+
+
+    function changeQuantity(name, amount) {
+      const item = cart.find(item => item.name === name);
+      if (!item) return;
+
+      const product = getPerfumeByKey(name);
+      if (amount > 0 && item.quantity + amount > Number(product.stock || 0)) {
+        alert("Cannot exceed available stock (" + Number(product.stock || 0) + ").");
+        return;
+      }
+
+
+      item.quantity += amount;
+      if (item.quantity <= 0) {
+        removeFromCart(name);
+        return;
+      }
+
+
+      saveCart();
+      updateCart();
+    }
+
+
+    function removeFromCart(name) {
+      if (!confirm("Remove " + name + " from your cart?")) return;
+      cart = cart.filter(item => item.name !== name);
+      saveCart();
+      updateCart();
+    }
+
+
+    function updateCart() {
+      const cartItems = document.getElementById("cart-items");
+      let total = 0;
+      let count = 0;
+
+
+      cartItems.innerHTML = "";
+
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = '<p class="empty-cart">Your cart is currently empty.</p>';
+      }
+
+
+      cart.forEach(item => {
+        const product = getPerfumeByKey(item.name);
+        const unitPrice = Number(product.price || item.price);
+        item.price = unitPrice;
+        const subtotal = unitPrice * item.quantity;
+        total += subtotal;
+        count += item.quantity;
+
+
+        cartItems.innerHTML += `
+          <div class="cart-item">
+            <div>
+              <strong>${item.name}</strong>
+              <p>55 ml • ₱${unitPrice.toFixed(2)} each</p>
+            </div>
+
+
+            <div class="cart-controls">
+              <button onclick="changeQuantity('${item.name}', -1)">−</button>
+              <strong>${item.quantity}</strong>
+              <button onclick="changeQuantity('${item.name}', 1)">+</button>
+            </div>
+
+
+            <strong>₱${subtotal.toFixed(2)}</strong>
+
+
+            <button class="remove-btn" onclick="removeFromCart('${item.name}')">
+              REMOVE
+            </button>
+          </div>
+        `;
+      });
+
+
+      saveCart();
+      document.getElementById("cart-count").textContent = count;
+      document.getElementById("cart-total").textContent = total.toFixed(2);
+    }
+
+
+    function updatePaymentUI() {
+      const selected = document.querySelector('input[name="payment"]:checked');
+      const instructions = document.getElementById("payment-instructions");
+      const qrBox = document.getElementById("instapay-qr-box");
+      const qrCaption = document.getElementById("instapay-qr-caption");
+
+      if (!selected) {
+        instructions.style.display = "none";
+        qrBox.style.display = "none";
+        return;
+      }
+
+      const method = selected.value;
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      const delivery = subtotal >= 1500 ? 0 : deliveryCharge;
+      const total = subtotal + delivery;
+
+      const messages = {
+        "Cash on Delivery": "Cash on Delivery (COD): Pay ₱" + total.toFixed(2) + " in cash when your order arrives at your delivery address.",
+        "GCash": "GCash selected: Demo e-wallet payment for ₱" + total.toFixed(2) + ". No real transfer is processed in this demonstration.",
+        "Maya": "Maya selected: Demo e-wallet payment for ₱" + total.toFixed(2) + ". No real transfer is processed in this demonstration.",
+        "GoTyme": "GoTyme selected: Demo digital bank payment for ₱" + total.toFixed(2) + ". No real transfer is processed in this demonstration.",
+        "InstaPay": "InstaPay (QR Code): Scan the QR code below to pay ₱" + total.toFixed(2) + "."
+      };
+
+      instructions.style.display = "block";
+      instructions.textContent = messages[method] || "";
+
+      if (method === "InstaPay") {
+        qrBox.style.display = "block";
+        if (qrCaption) {
+          qrCaption.textContent =
+            "Scan this InstaPay QR code (qr.jpg) with your banking or e-wallet app to pay ₱" +
+            Number(total).toFixed(2) + ".";
+        }
+      } else {
+        qrBox.style.display = "none";
+      }
+    }
+
+
+    function checkout() {
+      if (!requireLogin({ type: "checkout" })) return;
+
+
+      if (cart.length === 0) {
+        alert("Your shopping cart is empty!");
+        return;
+      }
+
+
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      const delivery = subtotal >= 1500 ? 0 : deliveryCharge;
+      const total = subtotal + delivery;
+
+
+      let summary = "";
+      cart.forEach(item => {
+        summary += `
+          <div class="summary-line">
+            <span>${item.name} (55 ml) x ${item.quantity}</span>
+            <span>₱${(item.price * item.quantity).toFixed(2)}</span>
+          </div>
+        `;
+      });
+
+
+      document.getElementById("checkout-items").innerHTML = summary;
+      document.getElementById("checkout-subtotal").textContent = subtotal.toFixed(2);
+      document.getElementById("delivery-fee").textContent = delivery.toFixed(2);
+      document.getElementById("checkout-total").textContent = total.toFixed(2);
+      updatePaymentUI();
+      document.getElementById("checkout-popup").style.display = "flex";
+    }
+
+
+    document.querySelectorAll('input[name="payment"]').forEach(radio => {
+      radio.addEventListener("change", updatePaymentUI);
+    });
+
+
+    function placeOrder(event) {
+      event.preventDefault();
+
+
+      if (cart.length === 0) {
+        alert("Your cart is empty!");
+        closePopup("checkout-popup");
+        return;
+      }
+
+
+      const name = document.getElementById("customer-name").value.trim();
+      const phone = document.getElementById("customer-phone").value;
+      const address = document.getElementById("customer-address").value.trim();
+      const selectedPayment = document.querySelector('input[name="payment"]:checked');
+
+
+      if (!selectedPayment) {
+        alert("Please select a payment method.");
+        return;
+      }
+
+
+      cart.forEach(cartItem => {
+        const invItem = inventory.find(p => p.key === cartItem.name);
+        if (invItem) {
+          invItem.stock = Math.max(0, Number(invItem.stock || 0) - cartItem.quantity);
+        }
+      });
+      saveInventory();
+      renderStorefront();
+
+
+      const payment = selectedPayment.value;
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      const delivery = subtotal >= 1500 ? 0 : deliveryCharge;
+      const total = subtotal + delivery;
+      const orderID = "AKIT-" + Date.now().toString().slice(-8);
+
+
+      const order = {
+        orderID,
+        customer: name,
+        phone,
+        address,
+        payment,
+        paymentMode: payment === "InstaPay" ? "QR Image (qr.jpg)" : "Standard",
+        items: [...cart],
+        subtotal,
+        delivery,
+        total,
+        date: new Date().toLocaleString()
+      };
+
+
+      const orders = JSON.parse(localStorage.getItem("akitOrders") || "[]");
+      orders.push(order);
+      localStorage.setItem("akitOrders", JSON.stringify(orders));
+
+
+      document.getElementById("order-number").textContent = orderID;
+      document.getElementById("confirmation-details").textContent =
+        "Customer: " + name +
+        " | Payment: " + payment +
+        " | Total: ₱" + total.toFixed(2);
+
+
+      cart = [];
+      saveCart();
+      updateCart();
+
+
+      document.getElementById("checkout-form").reset();
+      document.getElementById("payment-instructions").style.display = "none";
+      document.getElementById("instapay-qr-box").style.display = "none";
+      closePopup("checkout-popup");
+      document.getElementById("confirmation-popup").style.display = "flex";
+    }
+
+
+    const quizQuestions = [
+      {
+        question: "How would your close friends describe your everyday energy?",
+        options: [
+          { text: "Bright, active, and always on the move", scores: { SINAG: 2, LUNINGNING: 1 } },
+          { text: "Calm, thoughtful, and easygoing", scores: { HIMIG: 2, GILIW: 1 } },
+          { text: "Warm, welcoming, and expressive", scores: { MARILAG: 2, LUNINGNING: 1 } },
+          { text: "Bold, decisive, and magnetic", scores: { SIKLAB: 2, SINAG: 1 } }
+        ]
+      },
+      {
+        question: "Where do you feel most at peace or in your element?",
+        options: [
+          { text: "Outdoors in fresh morning air or sunlight", scores: { SINAG: 2, MARILAG: 1 } },
+          { text: "A cozy café, quiet room, or evening hangout", scores: { GILIW: 2, HIMIG: 1 } },
+          { text: "A lively gathering or celebration with people", scores: { LUNINGNING: 2, SIKLAB: 1 } },
+          { text: "Somewhere stylish, dramatic, and late into the night", scores: { SIKLAB: 2, GILIW: 1 } }
+        ]
+      },
+      {
+        question: "What impression do you want your scent to leave behind?",
+        options: [
+          { text: "Clean, crisp, and effortlessly fresh", scores: { SINAG: 2, HIMIG: 1 } },
+          { text: "Soft, graceful, and memorable", scores: { MARILAG: 2, GILIW: 1 } },
+          { text: "Sweet, radiant, and full of charm", scores: { LUNINGNING: 2, MARILAG: 1 } },
+          { text: "Deep, rich, and unmistakable", scores: { SIKLAB: 2, GILIW: 1 } }
+        ]
+      },
+      {
+        question: "Which vibe fits your personal style best?",
+        options: [
+          { text: "Minimalist, clean, and versatile", scores: { HIMIG: 2, SINAG: 1 } },
+          { text: "Classic, gentle, and timeless", scores: { MARILAG: 2, GILIW: 1 } },
+          { text: "Playful, glowing, and spirited", scores: { LUNINGNING: 2, SINAG: 1 } },
+          { text: "Edgy, confident, and statement-making", scores: { SIKLAB: 2, GILIW: 1 } }
+        ]
+      }
+    ];
+
+
+    let currentQuestionIndex = 0;
+    let quizScores = {
+      MARILAG: 0,
+      SINAG: 0,
+      HIMIG: 0,
+      SIKLAB: 0,
+      LUNINGNING: 0,
+      GILIW: 0
+    };
+
+
+    function renderQuizQuestion() {
+      const q = quizQuestions[currentQuestionIndex];
+      document.getElementById("quiz-progress").textContent =
+        `QUESTION ${currentQuestionIndex + 1} OF ${quizQuestions.length}`;
+      document.getElementById("quiz-question").textContent = q.question;
+
+
+      const optionsContainer = document.getElementById("quiz-options");
+      optionsContainer.innerHTML = "";
+
+
+      q.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-option-btn";
+        btn.textContent = opt.text;
+        btn.onclick = () => selectQuizOption(opt.scores);
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+
+    function selectQuizOption(scores) {
+      for (const [key, val] of Object.entries(scores)) {
+        quizScores[key] += val;
+      }
+
+
+      currentQuestionIndex++;
+      if (currentQuestionIndex < quizQuestions.length) {
+        renderQuizQuestion();
+      } else {
+        showQuizResult();
+      }
+    }
+
+
+    function showQuizResult() {
+      let bestKey = "MARILAG";
+      let highestScore = -1;
+
+
+      for (const [key, score] of Object.entries(quizScores)) {
+        if (score > highestScore) {
+          highestScore = score;
+          bestKey = key;
+        }
+      }
+
+
+      const match = getPerfumeByKey(bestKey);
+      document.getElementById("result-img").src = match.img;
+      document.getElementById("result-img").alt = match.name + " Perfume";
+      document.getElementById("result-name").textContent = match.name;
+      document.getElementById("result-type").textContent = match.type;
+      document.getElementById("result-reason").textContent = match.reason;
+      document.getElementById("result-price").textContent = `₱${Number(match.price).toFixed(2)}`;
+
+
+      const addBtn = document.getElementById("result-add-btn");
+      addBtn.onclick = () => addToCart(match.key);
+
+
+      document.getElementById("quiz-active").style.display = "none";
+      document.getElementById("quiz-result").style.display = "block";
+    }
+
+
+    function resetQuiz() {
+      currentQuestionIndex = 0;
+      quizScores = {
+        MARILAG: 0,
+        SINAG: 0,
+        HIMIG: 0,
+        SIKLAB: 0,
+        LUNINGNING: 0,
+        GILIW: 0
+      };
+      document.getElementById("quiz-result").style.display = "none";
+      document.getElementById("quiz-active").style.display = "block";
+      renderQuizQuestion();
+    }
+
+
+    renderStorefront();
+    renderQuizQuestion();
+    updateCart();
+    updateAccountDisplay();
+    showPage("landing");
+  </script>
+</body>
+
+
+</html> 
